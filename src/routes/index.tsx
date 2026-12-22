@@ -1,23 +1,70 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { About } from "@/components/site/About";
+import { BuySell } from "@/components/site/BuySell";
+import { Consultation, type ConsultationPrefill } from "@/components/site/Consultation";
+import { FeaturedHomes } from "@/components/site/FeaturedHomes";
+import { Footer } from "@/components/site/Footer";
+import { Header } from "@/components/site/Header";
+import { Hero } from "@/components/site/Hero";
+import { Intro } from "@/components/site/Intro";
+import { MobileBar } from "@/components/site/MobileBar";
+import { Process } from "@/components/site/Process";
+import { Resources } from "@/components/site/Resources";
+import { Stories } from "@/components/site/Stories";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "Chiara Da Silva | Real Estate Agent in Woodbridge, Ontario";
+const description = "Personal real estate guidance for buyers and sellers in Woodbridge, Ontario.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [prefill, setPrefill] = useState<ConsultationPrefill | null>(null);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-5 focus:py-3 focus:text-paper"
+      >
+        Skip to content
+      </a>
+      <Header />
+      <main id="main">
+        <Hero />
+        <Intro />
+        <BuySell onChoose={(intent) => setPrefill({ intent, key: Date.now() })} />
+        <FeaturedHomes
+          onRequestViewing={(home) => {
+            setPrefill({
+              message: `I would like to request a viewing of the ${home.name.toLowerCase()} in ${home.area}.`,
+              key: Date.now(),
+            });
+            const form = document.getElementById("contact");
+            form?.scrollIntoView();
+            form?.querySelector<HTMLElement>('[name="name"]')?.focus({ preventScroll: true });
+          }}
+        />
+        <Process />
+        <About />
+        <Resources />
+        <Stories />
+        <Consultation prefill={prefill} />
+      </main>
+      <Footer />
+      <MobileBar />
+    </>
   );
 }

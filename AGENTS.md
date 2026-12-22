@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Site copy, contact details, listings and photo pointers live in `src/lib/site.ts`; sections in `src/components/site/` read from it. Why: one place to swap the portrait, brokerage name and listings.
+- Colours, type scale, buttons and form fields are tokens and `@utility` classes in `src/styles.css`; components never use raw colour values. Why: the palette is fixed by the brand.
+- Scroll reveals go through `Reveal` / `RevealPhoto`, which only hide content after hydration. Why: content must stay visible if scripts or animation fail.
+- No server code: the consultation form validates in `src/lib/consultation.ts` and discards the input. Why: the site is a design preview with no backend.
