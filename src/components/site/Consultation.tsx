@@ -22,7 +22,11 @@ const order: (keyof ConsultationValues)[] = ["name", "email", "phone", "intent",
 
 function FieldError({ id, message }: { id: string; message: string | undefined }) {
   return (
-    <p id={id} role={message ? "alert" : undefined} className="mt-2 min-h-[22px] text-[14px] font-medium leading-[1.5] text-ink">
+    <p
+      id={id}
+      role={message ? "alert" : undefined}
+      className="mt-2 min-h-[22px] text-[14px] font-medium leading-[1.5] text-ink"
+    >
       {message}
     </p>
   );
@@ -135,7 +139,9 @@ export function Consultation({ prefill }: { prefill: ConsultationPrefill | null 
               role="status"
               className="border-y border-stone py-14 outline-hidden lg:py-20"
             >
-              <p className="font-serif text-[clamp(44px,5vw,72px)] font-light leading-none">Thank you.</p>
+              <p className="font-serif text-[clamp(44px,5vw,72px)] font-light leading-none">
+                Thank you.
+              </p>
               <p className="mt-6 max-w-[34ch] text-taupe">
                 This is a design preview, so your message was not sent.
               </p>

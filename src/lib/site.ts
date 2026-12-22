@@ -1,7 +1,10 @@
 import heroPortrait from "@/assets/hero-interior.webp.asset.json";
 import aboutPortrait from "@/assets/about-interior.webp.asset.json";
-import buyImage from "@/assets/buy-entry.webp.asset.json";
-import sellImage from "@/assets/sell-living.webp.asset.json";
+import buyImage from "@/assets/buy-hallway.webp.asset.json";
+import sellImage from "@/assets/sell-lounge.webp.asset.json";
+import houseDay from "@/assets/house-day.webp.asset.json";
+import houseDusk from "@/assets/house-dusk.webp.asset.json";
+import homeBStreet from "@/assets/home-b-street.webp.asset.json";
 import homeAExterior from "@/assets/home-a-exterior.webp.asset.json";
 import homeAKitchen from "@/assets/home-a-kitchen.webp.asset.json";
 import homeALiving from "@/assets/home-a-living.webp.asset.json";
@@ -81,9 +84,9 @@ export const services = [
     intent: "buy" as const,
     photo: {
       src: buyImage.url,
-      alt: "Stone steps leading to the open front door of a brick and stone home",
-      width: 1104,
-      height: 1472,
+      alt: "An open oak front door looking down a sunlit hallway into the living room",
+      width: 1536,
+      height: 1024,
     } satisfies SitePhoto,
   },
   {
@@ -94,9 +97,9 @@ export const services = [
     intent: "sell" as const,
     photo: {
       src: sellImage.url,
-      alt: "A carefully styled living room with a cream sofa and limestone fireplace",
-      width: 1104,
-      height: 1472,
+      alt: "A styled living room with cream sofas, a lit fireplace and tall evening windows",
+      width: 1536,
+      height: 1024,
     } satisfies SitePhoto,
   },
 ];
@@ -157,6 +160,12 @@ export const homes: Home[] = [
         height: 1440,
       },
       {
+        src: homeBStreet.url,
+        alt: "Brick home with a covered porch and planted front garden seen from the street",
+        width: 1536,
+        height: 1024,
+      },
+      {
         src: homeBDining.url,
         alt: "Dining room with an oak table, linen chairs and a bay window",
         width: 1536,
@@ -194,6 +203,22 @@ export const homes: Home[] = [
     ],
   },
 ];
+
+/* One home, photographed twice from the same spot, for the comparison slider. */
+export const dayDusk = {
+  day: {
+    src: houseDay.url,
+    alt: "A limestone and brick home in daylight",
+    width: 1792,
+    height: 1008,
+  } satisfies SitePhoto,
+  dusk: {
+    src: houseDusk.url,
+    alt: "The same home at dusk with its windows lit",
+    width: 1792,
+    height: 1008,
+  } satisfies SitePhoto,
+};
 
 export const processSteps = [
   { title: "Conversation", text: "We talk about your plans, timing and priorities." },
@@ -242,8 +267,6 @@ export const guides = [
 ];
 
 /* Placeholders only. Real client stories replace these; never invent reviews. */
-export const stories = [
-  { quote: "Your client's story will appear here.", name: "Client name" },
-  { quote: "Your client's story will appear here.", name: "Client name" },
+export const stories: { quote: string; name: string }[] = [
   { quote: "Your client's story will appear here.", name: "Client name" },
 ];

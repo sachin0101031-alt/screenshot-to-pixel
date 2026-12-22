@@ -1,5 +1,11 @@
+import {
+  animate,
+  useInView,
+  useReducedMotion,
+  type AnimationPlaybackControls,
+} from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { dayDusk } from "@/lib/site";
 import { Headline } from "./Headline";
 
@@ -11,6 +17,20 @@ export function DayDusk() {
   const frame = useRef<HTMLDivElement>(null);
   const handle = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+  const hint = useRef<AnimationPlaybackControls | null>(null);
+  const reduced = useReducedMotion();
+  const seen = useInView(frame, { once: true, amount: 0.55 });
+
+  useEffect(() => {
+    if (!seen || reduced) return;
+    hint.current = animate(0, 1, {
+      duration: 2.4,
+      ease: "easeInOut",
+      // One swing each way, settling back in the middle.
+      onUpdate: (t) => setPos(50 + Math.sin(t * Math.PI * 2) * 22),
+    });
+    return () => hint.current?.stop();
+  }, [seen, reduced]);
 
   const moveTo = (clientX: number) => {
     const rect = frame.current?.getBoundingClientRect();
@@ -20,6 +40,7 @@ export function DayDusk() {
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    hint.current?.stop();
     dragging.current = true;
     e.currentTarget.setPointerCapture(e.pointerId);
     handle.current?.focus({ preventScroll: true });
@@ -47,6 +68,7 @@ export function DayDusk() {
     const value = next[e.key];
     if (value === undefined) return;
     e.preventDefault();
+    hint.current?.stop();
     setPos(clamp(value));
   };
 

@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { stories } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import { EASE, Reveal } from "./Reveal";
 
 export function Stories() {
@@ -22,15 +23,8 @@ export function Stories() {
           </h2>
         </Reveal>
 
-        <Reveal
-          delay={0.1}
-          className="lg:col-span-9"
-        >
-          <div
-            role="group"
-            aria-roledescription="carousel"
-            aria-label="Client stories"
-          >
+        <Reveal delay={0.1} className="lg:col-span-9">
+          <div role="group" aria-roledescription="carousel" aria-label="Client stories">
             <div aria-live="polite" className="min-h-[160px] md:min-h-[200px] lg:min-h-[270px]">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.figure
@@ -50,7 +44,12 @@ export function Stories() {
               </AnimatePresence>
             </div>
 
-            <div className="mt-10 flex items-center justify-between border-t border-stone pt-6 lg:mt-10">
+            <div
+              className={cn(
+                "mt-10 flex items-center justify-between border-t border-stone pt-6",
+                count < 2 && "hidden",
+              )}
+            >
               <p className="text-[13px] tracking-[0.2em] text-sand">
                 {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
               </p>

@@ -33,7 +33,9 @@ export function Resources() {
                 className="guide-row group block w-full cursor-pointer py-7 text-left lg:py-10"
               >
                 <span className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-4 lg:grid-cols-12 lg:gap-x-8">
-                  <span className="text-[13px] font-medium tracking-[0.2em] text-taupe lg:col-span-1">0{i + 1}</span>
+                  <span className="text-[13px] font-medium tracking-[0.2em] text-taupe lg:col-span-1">
+                    0{i + 1}
+                  </span>
                   <span className="font-serif text-[clamp(30px,4.6vw,68px)] font-light leading-[1.05] tracking-[-0.015em] lg:col-span-8">
                     {guide.title}
                   </span>
@@ -56,7 +58,9 @@ export function Resources() {
                         />
                       </span>
                       <span className="lg:order-1 lg:col-span-3 lg:col-start-2">
-                        <span className="link-line text-[11px] group-hover:bg-size-[100%_1px,100%_1px]">Read guide</span>
+                        <span className="link-line text-[11px] group-hover:bg-size-[100%_1px,100%_1px]">
+                          Read guide
+                        </span>
                       </span>
                     </span>
                   </span>
@@ -76,7 +80,9 @@ export function Resources() {
               {shown?.title}
             </Dialog.Title>
             <span aria-hidden="true" className="mt-8 block h-px w-full bg-line" />
-            <Dialog.Description className="mt-8 text-taupe">This guide is coming soon.</Dialog.Description>
+            <Dialog.Description className="mt-8 text-taupe">
+              This guide is coming soon.
+            </Dialog.Description>
             <Dialog.Close className="link-line mt-10">Close</Dialog.Close>
           </Dialog.Content>
         </Dialog.Portal>

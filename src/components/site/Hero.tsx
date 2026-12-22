@@ -44,12 +44,16 @@ export function Hero() {
       {/* Portrait: first on mobile, runs to the right screen edge on desktop */}
       <motion.div
         data-reveal
-        className="relative h-[40svh] min-h-[280px] w-full overflow-hidden bg-sand lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[45vw]"
+        className="relative mt-(--header-h) h-[40svh] min-h-[280px] w-full overflow-hidden bg-sand lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-auto lg:w-[45vw]"
         initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
         animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
         transition={{ duration: 1.1, ease: EASE, delay: 0.1 }}
       >
         <motion.img
+          data-reveal
+          initial={{ scale: 1.14 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2.2, ease: EASE, delay: 0.1 }}
           src={portraits.hero.src}
           alt={portraits.hero.alt}
           width={portraits.hero.width}
@@ -67,7 +71,11 @@ export function Hero() {
       </motion.div>
 
       <div className="shell relative z-10 pb-14 pt-9 lg:pb-[clamp(72px,11vh,128px)] lg:pt-[calc(var(--header-h)+64px)]">
-        <motion.p data-reveal className="eyebrow flex items-center gap-4 text-taupe" {...fade(0.15)}>
+        <motion.p
+          data-reveal
+          className="eyebrow flex items-center gap-4 text-taupe"
+          {...fade(0.15)}
+        >
           <span aria-hidden="true" className="h-px w-10 bg-stone" />
           {agent.area}
         </motion.p>

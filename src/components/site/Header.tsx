@@ -1,4 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
+import { motion, useScroll } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { agent, contact, navItems } from "@/lib/site";
@@ -17,7 +18,11 @@ function Wordmark({ onHome }: { onHome: boolean }) {
     </>
   );
   return onHome ? (
-    <a href="#top" className="block shrink-0" aria-label={`${agent.name}, ${agent.role} — back to top`}>
+    <a
+      href="#top"
+      className="block shrink-0"
+      aria-label={`${agent.name}, ${agent.role} — back to top`}
+    >
       {inner}
     </a>
   ) : (
@@ -30,6 +35,27 @@ function Wordmark({ onHome }: { onHome: boolean }) {
 export function Header({ onHome = true }: { onHome?: boolean }) {
   const [scrolled, setScrolled] = useState(!onHome);
   const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState<string | null>(null);
+  const { scrollYProgress } = useScroll();
+
+  // Underline the nav item for the section crossing the middle of the screen.
+  useEffect(() => {
+    if (!onHome) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) setCurrent(target.id);
+          else setCurrent((c) => (c === target.id ? null : c));
+        }
+      },
+      { rootMargin: "-45% 0px -54% 0px" },
+    );
+    for (const { id } of navItems) {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    }
+    return () => io.disconnect();
+  }, [onHome]);
 
   useEffect(() => {
     if (!onHome) return;
@@ -43,7 +69,7 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color] duration-500 ease-editorial",
-        scrolled ? "border-line bg-paper" : "border-transparent bg-transparent",
+        scrolled ? "border-line bg-paper" : "border-transparent bg-paper lg:bg-transparent",
       )}
     >
       <div className="shell flex h-(--header-h) items-center justify-between gap-6">
@@ -62,7 +88,10 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
                 <SectionLink
                   id={item.id}
                   onHome={onHome}
-                  className="nav-line text-[13px] font-medium uppercase tracking-[0.18em]"
+                  className={cn(
+                    "nav-line text-[13px] font-medium uppercase tracking-[0.18em]",
+                    current === item.id && "bg-size-[100%_1px]",
+                  )}
                 >
                   {item.label}
                 </SectionLink>
@@ -87,6 +116,7 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
           </Dialog.Trigger>
           <Dialog.Portal>
             <Dialog.Content
+              data-lenis-prevent
               aria-describedby={undefined}
               className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-paper data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 duration-300 xl:hidden"
             >
@@ -142,6 +172,11 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
           </Dialog.Portal>
         </Dialog.Root>
       </div>
+      <motion.span
+        aria-hidden="true"
+        className="absolute inset-x-0 -bottom-px h-px origin-left bg-ink"
+        style={{ scaleX: scrollYProgress }}
+      />
     </header>
   );
 }

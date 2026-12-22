@@ -79,11 +79,20 @@ export function Process() {
   }, []);
 
   return (
-    <section ref={section} aria-labelledby="process-title" className="process-tall relative bg-ink text-paper">
+    <section
+      ref={section}
+      aria-labelledby="process-title"
+      className="process-tall relative bg-ink text-paper"
+    >
       <div className="py-16 lg:sticky lg:top-0 lg:flex lg:h-svh lg:min-h-[700px] lg:items-center lg:pb-10 lg:pt-(--header-h)">
         <div className="shell grid grid-cols-1 lg:grid-cols-12 lg:items-center lg:gap-x-8">
           <div className="hidden lg:col-span-7 lg:block">
-            <svg viewBox="0 0 640 520" fill="none" aria-hidden="true" className="mx-auto block max-h-[72svh] w-full">
+            <svg
+              viewBox="0 0 640 520"
+              fill="none"
+              aria-hidden="true"
+              className="mx-auto block max-h-[72svh] w-full"
+            >
               {ROOMS.map((room, i) => (
                 <rect
                   key={i}
@@ -102,10 +111,19 @@ export function Process() {
                 {/* Inner walls and openings */}
                 <path d="M20 240 H190 M250 240 H490 M550 240 H620 M300 20 V100 M300 160 V460" />
                 {/* Door swings */}
-                <path d="M250 460 V400 M250 400 A60 60 0 0 0 190 460 M550 460 V400 M550 400 A60 60 0 0 0 490 460" opacity="0.55" />
-                <path d="M250 240 V180 M250 180 A60 60 0 0 0 190 240 M300 100 H360 M360 100 A60 60 0 0 1 300 160 M550 240 V300 M550 300 A60 60 0 0 1 490 240" opacity="0.55" />
+                <path
+                  d="M250 460 V400 M250 400 A60 60 0 0 0 190 460 M550 460 V400 M550 400 A60 60 0 0 0 490 460"
+                  opacity="0.55"
+                />
+                <path
+                  d="M250 240 V180 M250 180 A60 60 0 0 0 190 240 M300 100 H360 M360 100 A60 60 0 0 1 300 160 M550 240 V300 M550 300 A60 60 0 0 1 490 240"
+                  opacity="0.55"
+                />
                 {/* Windows */}
-                <path d="M60 26 H160 M400 26 H560 M26 300 V410 M26 70 V180 M614 70 V180 M614 300 V410" opacity="0.55" />
+                <path
+                  d="M60 26 H160 M400 26 H560 M26 300 V410 M26 70 V180 M614 70 V180 M614 300 V410"
+                  opacity="0.55"
+                />
               </g>
               <path
                 ref={route}
@@ -120,12 +138,35 @@ export function Process() {
               {ROOMS.map((room, i) => {
                 const on = i < lit;
                 return (
-                  <g key={i} className="transition-opacity duration-[900ms] ease-editorial" opacity={on ? 1 : 0.5}>
-                    <rect x={room.node[0] - 4} y={room.node[1] - 4} width="8" height="8" fill={on ? "var(--paper)" : "var(--stone)"} />
-                    <text x={room.label[0]} y={room.label[1]} fill="var(--sand)" fontSize="11" letterSpacing="2.4" className="font-sans font-medium">
+                  <g
+                    key={i}
+                    className="transition-opacity duration-[900ms] ease-editorial"
+                    opacity={on ? 1 : 0.5}
+                  >
+                    <rect
+                      x={room.node[0] - 4}
+                      y={room.node[1] - 4}
+                      width="8"
+                      height="8"
+                      fill={on ? "var(--paper)" : "var(--stone)"}
+                    />
+                    <text
+                      x={room.label[0]}
+                      y={room.label[1]}
+                      fill="var(--sand)"
+                      fontSize="11"
+                      letterSpacing="2.4"
+                      className="font-sans font-medium"
+                    >
                       0{i + 1}
                     </text>
-                    <text x={room.label[0]} y={room.label[1] + 30} fill="var(--paper)" fontSize="24" className="font-serif font-light">
+                    <text
+                      x={room.label[0]}
+                      y={room.label[1] + 30}
+                      fill="var(--paper)"
+                      fontSize="24"
+                      className="font-serif font-light"
+                    >
                       {processSteps[i]?.title}
                     </text>
                   </g>
@@ -139,7 +180,10 @@ export function Process() {
               <span aria-hidden="true" className="h-px w-10 bg-stone" />
               How it works
             </p>
-            <Headline id="process-title" className="display-section mt-5 max-w-[12ch]">
+            <Headline
+              id="process-title"
+              className="display-section mt-5 max-w-[12ch] lg:max-w-[14ch] lg:text-[clamp(34px,3.2vw,48px)]"
+            >
               A simple, considered process
             </Headline>
             <ol ref={list} className="relative mt-9 border-t border-stone lg:mt-8">
@@ -151,7 +195,10 @@ export function Process() {
               {processSteps.map((step, i) => {
                 const on = i < lit;
                 return (
-                  <li key={step.title} className="grid grid-cols-[64px_minmax(0,1fr)] gap-x-5 lg:grid-cols-[2.75rem_minmax(0,1fr)] lg:gap-x-3">
+                  <li
+                    key={step.title}
+                    className="grid grid-cols-[64px_minmax(0,1fr)] gap-x-5 lg:grid-cols-[2.75rem_minmax(0,1fr)] lg:gap-x-3"
+                  >
                     <span
                       aria-hidden="true"
                       className={cn(
@@ -176,8 +223,12 @@ export function Process() {
                         on ? "opacity-100" : "opacity-50",
                       )}
                     >
-                      <h3 className="font-serif text-[clamp(26px,2.2vw,32px)] font-light leading-[1.1]">{step.title}</h3>
-                      <p className="mt-2 max-w-[36ch] text-[16px] leading-[1.6] text-sand">{step.text}</p>
+                      <h3 className="font-serif text-[clamp(26px,2.2vw,32px)] font-light leading-[1.1]">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 max-w-[36ch] text-[16px] leading-[1.6] text-sand">
+                        {step.text}
+                      </p>
                     </div>
                   </li>
                 );

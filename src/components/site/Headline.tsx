@@ -22,7 +22,8 @@ export function Headline({ children, as = "h2", id, className }: Props) {
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, () => {
       // Hidden or already on screen: leave it as it is.
-      if (el.offsetParent === null || el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+      if (el.offsetParent === null || el.getBoundingClientRect().top < window.innerHeight * 0.9)
+        return;
       const split = SplitText.create(el, {
         type: "lines",
         mask: "lines",

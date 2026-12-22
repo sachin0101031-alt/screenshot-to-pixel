@@ -44,9 +44,23 @@ function HomeCard({
       type="button"
       onClick={() => onOpen(home)}
       className="home-card group block w-full cursor-pointer text-left"
+      onPointerMove={(e) => {
+        const el = e.currentTarget;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--x", `${e.clientX - r.left}px`);
+        el.style.setProperty("--y", `${e.clientY - r.top}px`);
+      }}
       aria-label={`${home.name}, ${home.area}. ${home.beds} beds, ${home.baths} baths. Price on request. View details`}
     >
-      <RevealPhoto photo={cover} sizes={sizes} className={aspect} imgClassName="home-card-img" />
+      <span className="relative block overflow-hidden">
+        <RevealPhoto photo={cover} sizes={sizes} className={aspect} imgClassName="home-card-img" />
+        <span
+          aria-hidden="true"
+          className="eyebrow pointer-events-none absolute left-(--x) top-(--y) hidden -translate-x-1/2 -translate-y-1/2 bg-paper px-5 py-3 text-[11px] text-ink opacity-0 transition-opacity duration-500 ease-editorial group-hover:opacity-100 [@media(hover:hover)]:block"
+        >
+          View
+        </span>
+      </span>
       <Reveal
         className={cn(
           "mt-5 lg:mt-6",
@@ -117,6 +131,7 @@ function HomePanel({
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/45 duration-500 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <Dialog.Content
+          data-lenis-prevent
           onCloseAutoFocus={(e) => {
             // The page can scroll again only once the panel has gone, so move to the form now.
             const target = requested.current;
@@ -167,16 +182,26 @@ function HomePanel({
                             aria-current={i === index}
                             className={cn(
                               "block h-14 w-20 cursor-pointer overflow-hidden border bg-sand transition-opacity duration-500 md:h-16 md:w-24",
-                              i === index ? "border-ink" : "border-transparent opacity-60 hover:opacity-100",
+                              i === index
+                                ? "border-ink"
+                                : "border-transparent opacity-60 hover:opacity-100",
                             )}
                           >
-                            <img src={p.src} alt="" loading="lazy" className="h-full w-full object-cover" />
+                            <img
+                              src={p.src}
+                              alt=""
+                              loading="lazy"
+                              className="h-full w-full object-cover"
+                            />
                           </button>
                         </li>
                       ))}
                     </ul>
                     <div className="flex items-center justify-between gap-1 sm:justify-start">
-                      <p aria-live="polite" className="mr-auto whitespace-nowrap text-[13px] tracking-[0.12em] text-taupe sm:mr-3">
+                      <p
+                        aria-live="polite"
+                        className="mr-auto whitespace-nowrap text-[13px] tracking-[0.12em] text-taupe sm:mr-3"
+                      >
                         {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
                       </p>
                       <button
@@ -224,11 +249,14 @@ function HomePanel({
                 </div>
 
                 <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-12">
-                  <button type="button" onClick={() => {
+                  <button
+                    type="button"
+                    onClick={() => {
                       requested.current = current;
                       onClose();
                     }}
-                    className="btn-primary w-full sm:w-auto">
+                    className="btn-primary w-full sm:w-auto"
+                  >
                     Request a viewing
                   </button>
                   <p className="text-[14px] text-taupe">Sample listing for design preview.</p>
@@ -249,7 +277,10 @@ export function FeaturedHomes({ onRequestViewing }: { onRequestViewing: (home: H
   return (
     <section id="homes" aria-labelledby="homes-title" className="bg-sand">
       <div className="shell section-y">
-        <Reveal as="header" className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5 border-b border-stone pb-8 lg:pb-10">
+        <Reveal
+          as="header"
+          className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5 border-b border-stone pb-8 lg:pb-10"
+        >
           <h2 id="homes-title" className="display-section">
             Selected homes
           </h2>
@@ -291,11 +322,7 @@ export function FeaturedHomes({ onRequestViewing }: { onRequestViewing: (home: H
         </div>
       </div>
 
-      <HomePanel
-        home={active}
-        onClose={() => setActive(null)}
-        onRequest={onRequestViewing}
-      />
+      <HomePanel home={active} onClose={() => setActive(null)} onRequest={onRequestViewing} />
     </section>
   );
 }

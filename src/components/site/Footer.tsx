@@ -49,7 +49,10 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
 
           <div className="col-span-2 md:col-span-5">
             <h2 className="eyebrow font-sans text-[11px] text-taupe">Write or visit</h2>
-            <a href={contact.email.href} className="nav-line mt-5 inline-block break-all text-[16px]">
+            <a
+              href={contact.email.href}
+              className="nav-line mt-5 inline-block break-all text-[16px]"
+            >
               {contact.email.label}
             </a>
             <address className="mt-2.5 text-[16px] not-italic">

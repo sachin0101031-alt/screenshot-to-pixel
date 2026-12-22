@@ -19,7 +19,7 @@ export function MobileBar() {
   return (
     <div
       className={cn(
-        "fixed inset-x-0 bottom-0 z-30 grid h-13 grid-cols-2 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] transition-transform duration-500 ease-editorial md:hidden",
+        "fixed inset-x-0 bottom-0 z-30 grid auto-rows-[3.25rem] grid-cols-2 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] transition-transform duration-500 ease-editorial md:hidden",
         show ? "translate-y-0" : "translate-y-full",
       )}
       aria-hidden={!show}

@@ -17,7 +17,7 @@ export function About() {
     mm.add(MOTION_OK, () => {
       gsap
         .timeline({
-          scrollTrigger: { trigger: frame.current, start: "top 92%", end: "top 22%", scrub: true },
+          scrollTrigger: { trigger: frame.current, start: "top 92%", end: "top 40%", scrub: true },
         })
         .fromTo(
           door.current,
@@ -52,7 +52,10 @@ export function About() {
                 style={{ objectPosition: photo.position ?? "50% 50%" }}
               />
             </div>
-            <span aria-hidden="true" className="absolute -inset-x-4 -bottom-px h-px bg-stone lg:-inset-x-8" />
+            <span
+              aria-hidden="true"
+              className="absolute -inset-x-4 -bottom-px h-px bg-stone lg:-inset-x-8"
+            />
           </div>
         </div>
 
@@ -72,7 +75,9 @@ export function About() {
               I believe good real estate advice starts with listening. My role is to understand what
               matters to you, explain every step clearly and help you move forward with confidence.
             </p>
-            <p className="mt-8 font-serif text-[28px] italic leading-none lg:text-[32px]">{agent.name}</p>
+            <p className="mt-8 font-serif text-[28px] italic leading-none lg:text-[32px]">
+              {agent.name}
+            </p>
             <a href="#contact" className="link-line mt-10">
               Book a consultation
             </a>

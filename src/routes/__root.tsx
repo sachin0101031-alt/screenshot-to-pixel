@@ -23,10 +23,7 @@ function NotFoundComponent() {
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center btn-primary"
-          >
+          <Link to="/" className="inline-flex items-center justify-center btn-primary">
             Go home
           </Link>
         </div>
@@ -45,9 +42,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="font-serif text-3xl font-light text-foreground">
-          This page didn't load
-        </h1>
+        <h1 className="font-serif text-3xl font-light text-foreground">This page didn't load</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
@@ -88,7 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "Chiara Da Silva" },
       { name: "theme-color", content: "#FAF8F5" },
-      { property: "og:title", content: "Chiara Da Silva | Real Estate Agent in Woodbridge, Ontario" },
+      {
+        property: "og:title",
+        content: "Chiara Da Silva | Real Estate Agent in Woodbridge, Ontario",
+      },
       {
         property: "og:description",
         content: "Personal real estate guidance for buyers and sellers in Woodbridge, Ontario.",

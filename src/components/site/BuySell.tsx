@@ -22,7 +22,10 @@ export function BuySell({ onChoose }: { onChoose: (intent: Intent) => void }) {
               decoding="async"
               className="split-img absolute inset-y-0 left-0 h-full w-full max-w-none object-cover lg:left-1/2 lg:w-[65vw] lg:-translate-x-1/2"
             />
-            <span aria-hidden="true" className="split-dim pointer-events-none absolute inset-0 bg-ink" />
+            <span
+              aria-hidden="true"
+              className="split-dim pointer-events-none absolute inset-0 bg-ink"
+            />
             <div className="relative w-[min(calc(100%-24px),440px)] bg-paper p-7 pb-8 lg:p-10">
               <p className="eyebrow text-taupe">0{i + 1}</p>
               <h2 className="mt-3 font-serif text-[clamp(56px,6.4vw,96px)] font-light leading-[0.95] tracking-[-0.02em]">
@@ -31,7 +34,11 @@ export function BuySell({ onChoose }: { onChoose: (intent: Intent) => void }) {
               <div className="split-more">
                 <div className="min-h-0 overflow-hidden">
                   <p className="max-w-[32ch] pt-5 text-taupe">{s.text}</p>
-                  <a href="#contact" onClick={() => onChoose(s.intent)} className="link-line mb-1 mt-7">
+                  <a
+                    href="#contact"
+                    onClick={() => onChoose(s.intent)}
+                    className="link-line mb-1 mt-7"
+                  >
                     {s.link}
                   </a>
                 </div>

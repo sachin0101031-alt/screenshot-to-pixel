@@ -61,7 +61,14 @@ type PhotoProps = {
 };
 
 /** An image that uncovers with a soft upward mask, once, when it scrolls into view. */
-export function RevealPhoto({ photo, className, imgClassName, sizes, priority, delay = 0 }: PhotoProps) {
+export function RevealPhoto({
+  photo,
+  className,
+  imgClassName,
+  sizes,
+  priority,
+  delay = 0,
+}: PhotoProps) {
   const { ref, hidden } = useReveal<HTMLDivElement>();
   return (
     <motion.div

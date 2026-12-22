@@ -3,15 +3,17 @@ import { useState } from "react";
 import { About } from "@/components/site/About";
 import { BuySell } from "@/components/site/BuySell";
 import { Consultation, type ConsultationPrefill } from "@/components/site/Consultation";
+import { DayDusk } from "@/components/site/DayDusk";
 import { FeaturedHomes } from "@/components/site/FeaturedHomes";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
-import { Intro } from "@/components/site/Intro";
 import { MobileBar } from "@/components/site/MobileBar";
 import { Process } from "@/components/site/Process";
 import { Resources } from "@/components/site/Resources";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { Stories } from "@/components/site/Stories";
+import { scrollPageTo } from "@/lib/motion";
 
 const title = "Chiara Da Silva | Real Estate Agent in Woodbridge, Ontario";
 const description = "Personal real estate guidance for buyers and sellers in Woodbridge, Ontario.";
@@ -41,10 +43,10 @@ function Index() {
       >
         Skip to content
       </a>
+      <SmoothScroll />
       <Header />
       <main id="main">
         <Hero />
-        <Intro />
         <BuySell onChoose={(intent) => setPrefill({ intent, key: Date.now() })} />
         <FeaturedHomes
           onRequestViewing={(home) => {
@@ -53,10 +55,14 @@ function Index() {
               key: Date.now(),
             });
             const form = document.getElementById("contact");
-            form?.scrollIntoView();
+            if (form) {
+              const offset = parseFloat(getComputedStyle(form).getPropertyValue("--header-h"));
+              scrollPageTo(form.getBoundingClientRect().top + window.scrollY - (offset || 0));
+            }
             form?.querySelector<HTMLElement>('[name="name"]')?.focus({ preventScroll: true });
           }}
         />
+        <DayDusk />
         <Process />
         <About />
         <Resources />

@@ -8,6 +8,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "lenis/dist/lenis.css";
 
 /*
  * Design system: five colours from Chiara's business card, two typefaces, square corners,
@@ -55,7 +56,7 @@
  */
 :root {
   --radius: 0px;
-  --paper: oklch(0.9798 0.0045 78.30);
+  --paper: oklch(0.9798 0.0045 78.3);
   --sand: oklch(0.9095 0.0115 71.89);
   --stone: oklch(0.6104 0.0189 61.77);
   --taupe: oklch(0.4996 0.0179 61.07);
@@ -103,6 +104,10 @@
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
+    }
+    /* Lenis does the easing itself; native smoothing on top of it stutters. */
+    html.lenis {
+      scroll-behavior: auto;
     }
   }
 
@@ -175,6 +180,9 @@
   font-size: clamp(44px, 7vw, 104px);
   line-height: 1;
   letter-spacing: -0.02em;
+  @media (min-width: 1024px) {
+    font-size: clamp(56px, 5.6vw, 88px);
+  }
 }
 
 @utility display-section {
@@ -210,9 +218,12 @@
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.5s var(--ease-editorial);
+  background-image: linear-gradient(var(--taupe), var(--taupe));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.6s var(--ease-editorial);
   &:hover {
-    background-color: var(--taupe);
+    background-size: 100% 100%;
   }
   &:focus-visible {
     outline: 2px solid var(--ink);
@@ -230,14 +241,21 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   cursor: pointer;
-  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--stone), var(--stone));
+  background-image:
+    linear-gradient(currentColor, currentColor), linear-gradient(var(--stone), var(--stone));
   background-repeat: no-repeat;
-  background-position: 0 100%, 0 100%;
-  background-size: 0% 1px, 100% 1px;
+  background-position:
+    0 100%,
+    0 100%;
+  background-size:
+    0% 1px,
+    100% 1px;
   transition: background-size 0.6s var(--ease-editorial);
   &:hover,
   &:focus-visible {
-    background-size: 100% 1px, 100% 1px;
+    background-size:
+      100% 1px,
+      100% 1px;
   }
 }
 
@@ -289,53 +307,98 @@
 
 /* Hover behaviours. Text and links stay visible wherever hover is unavailable. */
 @layer components {
-  .service-panel-img,
+  .split-img,
   .home-card-img,
   .guide-row-img {
     transition: transform 1.8s var(--ease-editorial);
   }
 
-  .service-panel-more {
+  .split-dim {
+    opacity: 0;
+    transition: opacity 0.9s var(--ease-editorial);
+  }
+
+  .split-more,
+  .guide-row-more {
     display: grid;
     grid-template-rows: 1fr;
   }
 
+  @media (min-width: 1024px) {
+    .split-panel {
+      flex: 1 1 0%;
+      transition: flex-grow 1s var(--ease-editorial);
+    }
+  }
+
   @media (hover: hover) and (min-width: 1024px) {
-    .service-panel-more {
+    .split-more,
+    .guide-row-more {
       grid-template-rows: 0fr;
       opacity: 0;
       transition:
         grid-template-rows 0.8s var(--ease-editorial),
         opacity 0.6s var(--ease-editorial);
     }
-    .service-panel:hover .service-panel-more,
-    .service-panel:focus-within .service-panel-more {
+
+    .split-panel:hover .split-more,
+    .split-panel:focus-within .split-more,
+    .guide-row:hover .guide-row-more,
+    .guide-row:focus-visible .guide-row-more {
       grid-template-rows: 1fr;
       opacity: 1;
     }
-    .service-panel:hover .service-panel-img,
-    .service-panel:focus-within .service-panel-img,
+
+    .split:has(.split-panel:hover, .split-panel:focus-within) .split-panel {
+      flex-grow: 0.7;
+    }
+    .split .split-panel:hover,
+    .split .split-panel:focus-within {
+      flex-grow: 1.3;
+    }
+    .split:has(.split-panel:hover, .split-panel:focus-within)
+      .split-panel:not(:hover, :focus-within)
+      .split-dim {
+      opacity: 0.45;
+    }
+
+    .split-panel:hover .split-img,
+    .split-panel:focus-within .split-img,
     .home-card:hover .home-card-img,
     .home-card:focus-visible .home-card-img,
     .guide-row:hover .guide-row-img {
-      transform: scale(1.06);
+      scale: 1.05;
     }
   }
 
+  .split-img,
+  .home-card-img,
+  .guide-row-img {
+    transition-property: scale;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .service-panel-img,
+    .split-panel,
+    .split-img,
+    .split-dim,
+    .split-more,
     .home-card-img,
     .guide-row-img,
-    .service-panel-more {
-      transition: none;
+    .guide-row-more {
+      transition: none !important;
     }
-    .service-panel:hover .service-panel-img,
-    .service-panel:focus-within .service-panel-img,
-    .home-card:hover .home-card-img,
-    .home-card:focus-visible .home-card-img,
-    .guide-row:hover .guide-row-img {
-      transform: none;
+    .split-img,
+    .home-card-img,
+    .guide-row-img {
+      scale: 1 !important;
     }
+  }
+}
+
+/* The process section is pinned while the floor-plan route draws itself. */
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .process-tall {
+    height: 280svh;
   }
 }
 
