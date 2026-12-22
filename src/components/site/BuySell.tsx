@@ -1,49 +1,42 @@
 import { services } from "@/lib/site";
 import type { Intent } from "@/lib/consultation";
-import { cn } from "@/lib/utils";
-import { Reveal, RevealPhoto } from "./Reveal";
 
+/** A full-width split: the side under the pointer widens while the other steps back. */
 export function BuySell({ onChoose }: { onChoose: (intent: Intent) => void }) {
   return (
-    <section aria-label="Buying and selling" className="pb-20 lg:pb-[140px]">
-      <div className="shell grid grid-cols-1 items-start gap-y-14 md:grid-cols-12 md:gap-x-8">
+    <section aria-label="Buying and selling" className="bg-ink">
+      <div className="split flex flex-col lg:h-[min(90svh,920px)] lg:min-h-[600px] lg:flex-row">
         {services.map((s, i) => (
           <article
             key={s.id}
             id={s.id}
-            className={cn(
-              "service-panel group relative",
-              i === 0 ? "md:col-span-7" : "md:col-span-5 md:mt-[22%]",
-            )}
+            className="split-panel relative flex h-[76svh] min-h-[520px] items-end overflow-hidden lg:h-auto lg:min-h-0"
           >
-            <RevealPhoto
-              photo={s.photo}
-              delay={i * 0.12}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className={i === 0 ? "aspect-[4/5] md:aspect-[5/6]" : "aspect-[4/5] md:aspect-[4/5]"}
-              imgClassName="service-panel-img"
+            <img
+              src={s.photo.src}
+              alt={s.photo.alt}
+              width={s.photo.width}
+              height={s.photo.height}
+              sizes="(min-width: 1024px) 65vw, 100vw"
+              loading="lazy"
+              decoding="async"
+              className="split-img absolute inset-y-0 left-0 h-full w-full max-w-none object-cover lg:left-1/2 lg:w-[65vw] lg:-translate-x-1/2"
             />
-            <Reveal
-              delay={0.15 + i * 0.12}
-              className="relative -mt-16 mr-6 bg-paper pr-6 pt-6 lg:absolute lg:bottom-0 lg:left-0 lg:mr-0 lg:mt-0 lg:w-[min(84%,400px)] lg:p-10 lg:pb-0 lg:pl-0"
-            >
+            <span aria-hidden="true" className="split-dim pointer-events-none absolute inset-0 bg-ink" />
+            <div className="relative w-[min(calc(100%-24px),440px)] bg-paper p-7 pb-8 lg:p-10">
               <p className="eyebrow text-taupe">0{i + 1}</p>
-              <h2 className="mt-3 font-serif text-[clamp(44px,5vw,72px)] font-light leading-none">
+              <h2 className="mt-3 font-serif text-[clamp(56px,6.4vw,96px)] font-light leading-[0.95] tracking-[-0.02em]">
                 {s.title}
               </h2>
-              <div className="service-panel-more">
-                <div className="overflow-hidden">
+              <div className="split-more">
+                <div className="min-h-0 overflow-hidden">
                   <p className="max-w-[32ch] pt-5 text-taupe">{s.text}</p>
-                  <a
-                    href="#contact"
-                    onClick={() => onChoose(s.intent)}
-                    className="link-line mt-7 mb-1"
-                  >
+                  <a href="#contact" onClick={() => onChoose(s.intent)} className="link-line mb-1 mt-7">
                     {s.link}
                   </a>
                 </div>
               </div>
-            </Reveal>
+            </div>
           </article>
         ))}
       </div>

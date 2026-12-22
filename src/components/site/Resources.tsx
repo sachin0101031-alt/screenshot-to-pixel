@@ -1,6 +1,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { useEffect, useState } from "react";
 import { guides } from "@/lib/site";
+import { Headline } from "./Headline";
 import { Reveal } from "./Reveal";
 
 type Guide = (typeof guides)[number];
@@ -13,51 +14,57 @@ export function Resources() {
   }, [active]);
 
   return (
-    <section aria-labelledby="resources-title">
-      <div className="shell section-y">
-        <div className="grid grid-cols-1 gap-y-10 lg:grid-cols-12 lg:gap-x-8">
-          <Reveal className="lg:col-span-4">
-            <p className="eyebrow text-taupe">Homebuyer resources</p>
-            <h2 id="resources-title" className="display-section mt-6 max-w-[12ch]">
-              Helpful reading before you move
-            </h2>
-          </Reveal>
-
-          <ul className="border-t border-stone lg:col-span-7 lg:col-start-6">
-            {guides.map((guide, i) => (
-              <Reveal as="li" key={guide.title} delay={i * 0.06} className="border-b border-line">
-                <button
-                  type="button"
-                  onClick={() => setActive(guide)}
-                  className="guide-row group grid w-full cursor-pointer grid-cols-[72px_minmax(0,1fr)] items-center gap-x-5 py-6 text-left sm:grid-cols-[112px_minmax(0,1fr)_auto] sm:gap-x-8 lg:py-8"
-                >
-                  <span className="block aspect-square overflow-hidden bg-sand">
-                    <img
-                      src={guide.photo.src}
-                      alt={guide.photo.alt}
-                      width={guide.photo.width}
-                      height={guide.photo.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="guide-row-img h-full w-full object-cover"
-                    />
-                  </span>
-                  <span className="block min-w-0">
-                    <span className="eyebrow block text-[11px] text-taupe">
-                      0{i + 1} — {guide.topic}
-                    </span>
-                    <span className="mt-2 block font-serif text-[clamp(24px,2.6vw,38px)] font-light leading-[1.12]">
-                      {guide.title}
-                    </span>
-                  </span>
-                  <span className="link-line hidden text-[11px] group-hover:bg-size-[100%_1px,100%_1px] sm:inline-block">
-                    Read guide
-                  </span>
-                </button>
-              </Reveal>
-            ))}
-          </ul>
+    <section aria-labelledby="resources-title" className="bg-paper">
+      <div className="shell py-16 lg:py-24">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4 pb-8 lg:pb-12">
+          <Headline id="resources-title" className="display-section max-w-[14ch]">
+            Helpful reading before you move
+          </Headline>
+          <p className="eyebrow pb-2 text-taupe">Homebuyer resources</p>
         </div>
+
+        <ul className="border-t border-stone">
+          {guides.map((guide, i) => (
+            <Reveal as="li" key={guide.title} delay={i * 0.06} className="border-b border-line">
+              <button
+                type="button"
+                onClick={() => setActive(guide)}
+                aria-label={`${guide.title}. Read guide`}
+                className="guide-row group block w-full cursor-pointer py-7 text-left lg:py-10"
+              >
+                <span className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-4 lg:grid-cols-12 lg:gap-x-8">
+                  <span className="text-[13px] font-medium tracking-[0.2em] text-taupe lg:col-span-1">0{i + 1}</span>
+                  <span className="font-serif text-[clamp(30px,4.6vw,68px)] font-light leading-[1.05] tracking-[-0.015em] lg:col-span-8">
+                    {guide.title}
+                  </span>
+                  <span className="eyebrow col-start-2 mt-3 text-[11px] text-taupe lg:col-span-3 lg:col-start-auto lg:mt-0 lg:text-right">
+                    {guide.topic}
+                  </span>
+                </span>
+                <span className="guide-row-more">
+                  <span className="block min-h-0 overflow-hidden">
+                    <span className="grid grid-cols-1 gap-y-5 pt-6 lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:pt-10">
+                      <span className="block aspect-[16/9] overflow-hidden bg-sand lg:order-2 lg:col-span-8 lg:aspect-[16/6]">
+                        <img
+                          src={guide.photo.src}
+                          alt={guide.photo.alt}
+                          width={guide.photo.width}
+                          height={guide.photo.height}
+                          loading="lazy"
+                          decoding="async"
+                          className="guide-row-img h-full w-full object-cover"
+                        />
+                      </span>
+                      <span className="lg:order-1 lg:col-span-3 lg:col-start-2">
+                        <span className="link-line text-[11px] group-hover:bg-size-[100%_1px,100%_1px]">Read guide</span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+              </button>
+            </Reveal>
+          ))}
+        </ul>
       </div>
 
       <Dialog.Root open={active !== null} onOpenChange={(o) => !o && setActive(null)}>
